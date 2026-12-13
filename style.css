@@ -1,0 +1,47 @@
+:root { --bg:#eef1f6; --card:#ffffff; --text:#1d2740; --blue:#24439b; --line:#c5ccdc; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme:dark; --bg:#141925; --card:#1e2535; --text:#e8ecf5; --blue:#5574d6; --line:#3b455c; }
+}
+body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:Verdana, sans-serif; }
+.box { max-width:900px; margin:auto; background:var(--card); border:2px solid var(--blue); border-radius:10px; padding:20px; }
+.row { display:flex; flex-wrap:wrap; gap:20px; }
+.col { flex:1; min-width:240px; }
+.photo {
+    min-height: 260px;
+    background: var(--blue);   /* or #061744 if you want navy blue */
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.photo {
+    min-height: 260px;
+    background: var(--blue);   /* or #061744 if you want navy blue */
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+.photo img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    display: block;
+}
+
+input, select { display:block; width:100%; box-sizing:border-box; margin:6px 0 14px; padding:8px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:4px; }
+button { padding:8px 16px; margin:4px; background:var(--blue); color:#fff; border:0; border-radius:4px; cursor:pointer; }
+table { width:100%; border-collapse:collapse; }
+th, td { border:1px solid var(--line); padding:6px; text-align:left; }
+.scroll { overflow-x:auto; }
+.page, #menu, #saveBtn, #newRow, #sendBtn { display:none; }
+#topBar { display:none; }
+#loginPage { display:flex; }
+a { color:inherit; }

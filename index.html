@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibSys - Library Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+
+  <div id="topBar">
+    <button onclick="toggleMenu()">&#9776; Menu</button>
+    <div id="menu">
+      <p>&#128100; <b id="who"></b></p>
+      <button onclick="openPage('booksPage')">View books</button>
+      <button onclick="openPage('requestsPage')">View student requests</button>
+      <button onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div id="loginPage" class="page row">
+    <div class="col photo">
+    <img src="libsys logo.png" alt="LibSys Logo">
+</div>
+    <div class="col">
+      <h1>LibSys</h1>
+      <p>Welcome back! Please log in to your account.</p>
+      Username <input id="user">
+      Password <input id="pass" type="password">
+      Log in as <select id="role"><option>Student</option><option>Admin</option></select>
+      <button onclick="login()">Log in</button>
+      <button onclick="openPage('signupPage')">Sign up</button>
+      <p><a href="#" onclick="alert('Not available yet'); return false">Forgot password?</a></p>
+    </div>
+  </div>
+
+  <div id="signupPage" class="page">
+    <h2>Sign up</h2>
+    Username <input id="newUser">
+    Password <input id="newPass" type="password">
+    Sign up as <select id="newRole"><option>Student</option><option>Admin</option></select>
+    <button onclick="signup()">Create account</button>
+    <button onclick="openPage('loginPage')">Back</button>
+  </div>
+
+  <div id="studentPage" class="page">
+    <button onclick="logout()">Log out</button>
+    <div class="row">
+      <div class="col">
+        <h2>Search for a book</h2>
+        Book name * <input id="sName">
+        Subject <input id="sSubject">
+        Author <input id="sAuthor">
+        <button onclick="searchBook()">Search for this book</button>
+      </div>
+      <div class="col">
+        <h3>Result</h3>
+        <p id="result">Search to see if a book is free.</p>
+        <button id="sendBtn" onclick="sendRequest()">Send request to admin</button>
+        <h3>My requests</h3>
+        <div id="myRequests"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="booksPage" class="page">
+    <h2>Books</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Book ID</th><th>Name</th><th>Author</th><th>Subject</th><th>Status</th><th>Delete</th></tr></thead>
+        <tbody id="bookRows"></tbody>
+        <tbody>
+          <tr id="newRow">
+            <td>Auto</td>
+            <td><input id="aName"></td>
+            <td><input id="aAuthor"></td>
+            <td><input id="aSubject"></td>
+            <td>Not issued</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button onclick="addBook()">Add book</button>
+    <button id="saveBtn" onclick="saveBook()">Save</button>
+  </div>
+
+  <div id="requestsPage" class="page">
+    <h2>Students are requesting</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Select</th><th>Student ID</th><th>Request date</th><th>Requested book</th></tr></thead>
+        <tbody id="requestRows"></tbody>
+      </table>
+    </div>
+    <button onclick="viewIssued()">View issued books for request</button>
+    <div id="panel"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
